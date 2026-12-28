@@ -8,13 +8,13 @@
 # As fontes (next/font/google) são baixadas NO BUILD e servidas pelo próprio site.
 
 # ---------- Estágio 1: dependências ----------
-FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS deps
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS deps
 WORKDIR /app
 COPY package.json package-lock.json .npmrc ./
 RUN npm ci --no-fund --no-audit
 
 # ---------- Estágio 2: build ----------
-FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS build
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS build
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=deps /app/node_modules ./node_modules
@@ -22,7 +22,7 @@ COPY . .
 RUN npm run build
 
 # ---------- Estágio 3: runtime ----------
-FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS runtime
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS runtime
 
 # Usuário dedicado com UID/GID numéricos fixos (10001), como no backend ("runAsNonRoot" no Kubernetes).
 # Em produção o container só executa "node server.js": npm, npx e corepack que vêm na imagem base saem. Menos
